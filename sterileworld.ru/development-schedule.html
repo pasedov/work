@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка сайта «Стерильный Мир» — предложение по разработке</title>
+<style>
+  :root{
+    --ink:#0f1b2d;
+    --ink-soft:#3d4b5f;
+    --muted:#6b7a8f;
+    --accent:#0e7c86;
+    --accent-soft:#e3f2f3;
+    --amber:#e08a2e;
+    --amber-soft:#fdf1e3;
+    --bg:#f4f7f9;
+    --line:#dde5eb;
+    --white:#ffffff;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--accent);}
+
+  sup{
+    font-size:.68em;
+    font-weight:800;
+    color:var(--accent);
+    vertical-align:super;
+    line-height:0;
+    margin-left:1px;
+  }
+
+  .page{
+    max-width:1080px;
+    margin:0 auto;
+    background:var(--white);
+    box-shadow:0 2px 40px rgba(15,27,45,.08);
+  }
+
+  /* ---------- HERO ---------- */
+
+  .hero{
+    background:
+      radial-gradient(900px 400px at 90% -10%, rgba(14,124,134,.55), transparent 65%),
+      radial-gradient(700px 380px at 0% 110%, rgba(224,138,46,.28), transparent 60%),
+      linear-gradient(160deg,#0b1524 0%, #12233b 55%, #14364a 100%);
+    color:#fff;
+    padding:56px 60px 48px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 85%);
+    pointer-events:none;
+  }
+
+  .hero > *{position:relative; z-index:1;}
+
+  .eyebrow{
+    display:inline-block;
+    font-size:11.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:#8fe0e6;
+    border:1px solid rgba(143,224,230,.4);
+    padding:6px 14px;
+    border-radius:100px;
+    margin-bottom:22px;
+  }
+
+  .hero h1{
+    font-size:40px;
+    line-height:1.15;
+    margin:0 0 14px;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+
+  .hero h1 span{color:#8fe0e6;}
+
+  .hero .lead{
+    font-size:17px;
+    color:#c6d4e2;
+    max-width:780px;
+    margin:0 0 32px;
+  }
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .hero-meta div{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:10px;
+    padding:10px 16px;
+    font-size:13.5px;
+    color:#dce7f1;
+  }
+
+  .hero-meta strong{
+    display:block;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#8fa8bf;
+    font-weight:700;
+    margin-bottom:3px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+
+  .section{
+    padding:48px 60px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .section:last-of-type{border-bottom:none;}
+
+  .section-title{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:800;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+
+  .section h2{
+    font-size:26px;
+    line-height:1.25;
+    margin:0 0 10px;
+    font-weight:800;
+    letter-spacing:-.015em;
+  }
+
+  .section-intro{
+    color:var(--ink-soft);
+    max-width:830px;
+    margin:0 0 30px;
+    font-size:15.5px;
+  }
+
+  /* ---------- CARDS ---------- */
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+
+  .cards.two{grid-template-columns:repeat(2,1fr);}
+
+  .cards.four{grid-template-columns:repeat(2,1fr);}
+
+  .card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 24px;
+    background:linear-gradient(180deg,#fbfdfe,#f7fafb);
+    position:relative;
+  }
+
+  .card .num{
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.12em;
+    color:var(--muted);
+    display:block;
+    margin-bottom:10px;
+    text-transform:uppercase;
+  }
+
+  .card h3{
+    font-size:16.5px;
+    margin:0 0 8px;
+    font-weight:750;
+    line-height:1.3;
+  }
+
+  .card p{
+    margin:0;
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ---------- DOC LINKS ---------- */
+
+  .doc-list{margin-top:16px;}
+
+  .doc-link{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    text-decoration:none;
+    color:var(--ink);
+    font-size:13.3px;
+    font-weight:600;
+    line-height:1.35;
+    margin-top:8px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+
+  .doc-link:first-child{margin-top:0;}
+
+  .doc-link:hover{border-color:var(--accent);color:var(--accent);}
+
+  .doc-link .pdf{
+    flex:0 0 auto;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.06em;
+    color:#b3261e;
+    background:#fdecea;
+    border-radius:5px;
+    padding:4px 7px;
+  }
+
+  /* ---------- TIMELINE ---------- */
+
+  .timeline{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 24px 18px;
+    background:#fbfdfe;
+    overflow-x:auto;
+  }
+
+  .tl-inner{min-width:720px;}
+
+  .tl-head,
+  .tl-row{
+    display:grid;
+    grid-template-columns:280px repeat(4,1fr);
+    gap:6px;
+    align-items:center;
+  }
+
+  .tl-head{
+    margin-bottom:8px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .tl-head .tl-week{
+    font-size:10.5px;
+    font-weight:800;
+    color:var(--muted);
+    text-align:center;
+    letter-spacing:.04em;
+  }
+
+  .tl-row{margin-bottom:8px;}
+
+  .tl-label{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+    padding-right:10px;
+    line-height:1.3;
+  }
+
+  .tl-label em{
+    display:block;
+    font-style:normal;
+    font-weight:500;
+    font-size:11.5px;
+    color:var(--muted);
+    margin-top:2px;
+  }
+
+  .tl-track{
+    grid-column:2 / span 4;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    grid-row:1;
+    position:relative;
+  }
+
+  .tl-track::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:7px;
+    background:repeating-linear-gradient(
+      90deg,
+      #eef3f6 0,
+      #eef3f6 calc((100% - 18px)/4),
+      transparent calc((100% - 18px)/4),
+      transparent calc((100% - 18px)/4 + 6px)
+    );
+  }
+
+  .tl-bar{
+    position:relative;
+    z-index:1;
+    height:28px;
+    border-radius:7px;
+    background:linear-gradient(90deg,#0e7c86,#2aa7b0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:.04em;
+    white-space:nowrap;
+  }
+
+  .tl-bar.alt{background:linear-gradient(90deg,#e08a2e,#efab55);}
+  .tl-bar.dark{background:linear-gradient(90deg,#1d2f4a,#33506f);}
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed var(--line);
+    font-size:12.5px;
+    color:var(--muted);
+  }
+
+  .legend i{
+    display:inline-block;
+    width:11px;height:11px;
+    border-radius:3px;
+    margin-right:7px;
+    vertical-align:middle;
+  }
+
+  /* ---------- STAGES ---------- */
+
+  .stage{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+
+  .stage:last-child{margin-bottom:0;}
+
+  .stage-head{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px 24px;
+    background:linear-gradient(90deg,#f0f6f8,#fafcfd);
+    border-bottom:1px solid var(--line);
+  }
+
+  .stage-num{
+    flex:0 0 40px;
+    height:40px;
+    border-radius:11px;
+    background:var(--ink);
+    color:#8fe0e6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:16px;
+  }
+
+  .stage-head h3{
+    margin:0;
+    font-size:18px;
+    font-weight:780;
+    line-height:1.3;
+    letter-spacing:-.01em;
+  }
+
+  .stage-head .chip{
+    margin-left:auto;
+    flex:0 0 auto;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border-radius:100px;
+    padding:7px 14px;
+    white-space:nowrap;
+  }
+
+  .stage-body{
+    display:grid;
+    grid-template-columns:1.55fr 1fr;
+  }
+
+  .stage-works{padding:24px 26px 26px;}
+
+  .stage-works h4,
+  .stage-result h4{
+    font-size:11px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    font-weight:800;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+
+  .stage-works ol{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    counter-reset:w;
+  }
+
+  .stage-works li{
+    counter-increment:w;
+    position:relative;
+    padding-left:34px;
+    margin-bottom:13px;
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  .stage-works li:last-child{margin-bottom:0;}
+
+  .stage-works li::before{
+    content:counter(w);
+    position:absolute;
+    left:0;top:1px;
+    width:22px;height:22px;
+    border-radius:6px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:11.5px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .stage-works li b{color:var(--ink);font-weight:700;}
+
+  .stage-result{
+    padding:24px 26px 26px;
+    background:#fbfdfe;
+    border-left:1px solid var(--line);
+  }
+
+  .stage-result ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+
+  .stage-result li{
+    position:relative;
+    padding-left:26px;
+    margin-bottom:12px;
+    font-size:14px;
+    line-height:1.55;
+    color:var(--ink-soft);
+  }
+
+  .stage-result li:last-child{margin-bottom:0;}
+
+  .stage-result li::before{
+    content:"✓";
+    position:absolute;
+    left:0;top:0;
+    color:var(--accent);
+    font-weight:800;
+    font-size:14px;
+  }
+
+  /* ---------- TABLES ---------- */
+
+  .table-wrap{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+  }
+
+  thead th{
+    background:var(--ink);
+    color:#dce7f1;
+    text-align:left;
+    padding:14px 18px;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:800;
+  }
+
+  tbody td{
+    padding:15px 18px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+    line-height:1.55;
+    color:var(--ink-soft);
+  }
+
+  tbody tr:nth-child(even){background:#fbfdfe;}
+  tbody tr:last-child td{border-bottom:none;}
+
+  tbody td:first-child{
+    color:var(--ink);
+    font-weight:700;
+    width:26%;
+  }
+
+  .table-wrap.table-soft tbody td:first-child{width:24%;}
+
+  .table-wrap.table-soft tbody td:nth-child(2){
+    color:var(--ink-soft);
+    font-weight:500;
+    width:auto;
+  }
+
+  tbody td .sub{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    font-weight:500;
+    margin-top:3px;
+  }
+
+  /* ---------- CALLOUT ---------- */
+
+  .callout{
+    margin-top:22px;
+    border-left:4px solid var(--amber);
+    background:var(--amber-soft);
+    border-radius:0 12px 12px 0;
+    padding:18px 22px;
+    font-size:14.5px;
+    line-height:1.6;
+    color:#6b4a17;
+  }
+
+  .callout b{color:#54390f;}
+
+  /* ---------- GLOSSARY ---------- */
+
+  .glossary{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+
+  .term{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 20px 20px;
+    background:#fbfdfe;
+  }
+
+  .term dt{
+    font-size:15px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:7px;
+    letter-spacing:-.01em;
+  }
+
+  .term dt sup{
+    color:var(--muted);
+    font-size:11px;
+    margin-right:5px;
+  }
+
+  .term dd{
+    margin:0;
+    font-size:13.8px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  .term dd em{
+    display:block;
+    margin-top:8px;
+    font-style:normal;
+    font-size:12.8px;
+    color:var(--muted);
+    border-top:1px dashed var(--line);
+    padding-top:8px;
+  }
+
+  .term dd em b{color:var(--ink);font-weight:700;}
+
+  /* ---------- FOOTER ---------- */
+
+  .footer{
+    padding:32px 60px 40px;
+    background:var(--ink);
+    color:#93a7bd;
+    font-size:13px;
+    line-height:1.65;
+  }
+
+  .footer strong{color:#fff;}
+
+  .footer .disclaimer{
+    border-top:1px solid rgba(255,255,255,.12);
+    margin-top:18px;
+    padding-top:18px;
+    font-size:12.2px;
+    color:#7d90a6;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+
+  @media (max-width:920px){
+    .hero{padding:40px 28px 34px;}
+    .hero h1{font-size:30px;}
+    .section{padding:36px 28px;}
+    .cards,
+    .cards.two,
+    .cards.four{grid-template-columns:1fr;}
+    .stage-body{grid-template-columns:1fr;}
+    .stage-result{border-left:none;border-top:1px solid var(--line);}
+    .glossary{grid-template-columns:1fr;}
+    .stage-head{flex-wrap:wrap;}
+    .stage-head .chip{margin-left:56px;}
+    .footer{padding:26px 28px 32px;}
+  }
+
+  /* ---------- PRINT ---------- */
+
+  @media print{
+    body{background:#fff;font-size:11.5pt;}
+    .page{box-shadow:none;max-width:none;}
+    .hero{
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+      padding:32px 36px 28px;
+    }
+    .hero h1{font-size:26pt;}
+    .section{padding:24px 36px;page-break-inside:avoid;}
+    .stage,.card,.term,.table-wrap,.timeline{page-break-inside:avoid;}
+    thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .tl-inner{min-width:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <span class="eyebrow">Предложение по разработке · Разработка сайта</span>
+    <h1>Новый сайт <span>sterileworld.ru</span><br>с фундаментом под SEO и GEO</h1>
+    <p class="lead">
+      Разработка сайта компании «Стерильный Мир» за 4 недели: продающая структура,
+      готовность к поисковому продвижению и работе с генеративными ответами,
+      запас гибкости под дальнейший рост каталога и экспертных материалов.
+    </p>
+    <div class="hero-meta">
+      <div><strong>Проект</strong>Стерильный Мир · sterileworld.ru</div>
+      <div><strong>Срок</strong>4 недели</div>
+      <div><strong>Площадка</strong>sterileworld.ru</div>
+      <div><strong>Фокус</strong>Захват покупателя · SEO<sup>1</sup> · GEO<sup>2</sup></div>
+    </div>
+  </header>
+
+  <!-- ================= ПОДХОД ================= -->
+  <section class="section">
+    <p class="section-title">Задачи и подход</p>
+    <h2>Три принципа, на которых строится сайт</h2>
+    <p class="section-intro">
+      Сайт создаётся не как «визитка», а как рабочий инструмент продаж и долгосрочный актив.
+      Каждое решение в структуре и вёрстке подчинено трём задачам, которые заказчик
+      сформулировал как главные требования.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Максимальный «захват» покупателя</h3>
+        <p>На каждой странице — понятный путь к заявке: формы захвата<sup>9</sup>,
+        заметные контакты, коммерчески конкретные описания, ответы на возражения
+        и ссылки на смежные товарные позиции.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Фундамент под SEO и GEO</h3>
+        <p>Чистая структура URL, микроразметка<sup>7</sup>, семантически осмысленные
+        заголовки и разделы «Публикации» и «Ответы на вопросы» — задел под классический
+        поиск и генеративные ответы.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Гибкость и масштабируемость</h3>
+        <p>Каталог строится по модели «Главная → Направление → Товарная позиция».
+        Добавление нового направления в дальнейшем не требует переработки
+        структуры и дизайна.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ДИЗАЙН ================= -->
+  <section class="section">
+    <p class="section-title">Дизайн и айдентика</p>
+    <h2>Сохраняем узнаваемость, обновляем подачу</h2>
+    <p class="section-intro">
+      Новый сайт не изобретает бренд заново. Визуальный язык и айдентика берутся
+      из двух источников, что обеспечивает преемственность и экономит время
+      на согласование концепции.
+    </p>
+
+    <div class="cards two">
+      <div class="card">
+        <span class="num">Источник 1</span>
+        <h3>Текущая версия сайта</h3>
+        <p>Действующий сайт sterileworld.ru задаёт базовую палитру, логотип,
+        типографику и общий характер подачи. Мы сохраняем узнаваемые элементы
+        и переносим их в современную, более продающую вёрстку.</p>
+      </div>
+      <div class="card">
+        <span class="num">Источник 2</span>
+        <h3>Презентационные материалы</h3>
+        <p>Имеющиеся в наличии презентации и справочники содержат корпоративную
+        графику, иллюстрации и визуальные акценты. Они используются как основа
+        для оформления новых разделов и страниц направлений.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Что это даёт.</b> Заказчик получает современный сайт, который визуально
+      не спорит с уже выпущенными материалами и документами: клиент, пришедший
+      с презентации или справочника, узнаёт компанию и не теряет доверия
+      при переходе на сайт.
+    </div>
+  </section>
+
+  <!-- ================= СТРУКТУРА ================= -->
+  <section class="section">
+    <p class="section-title">Структура сайта</p>
+    <h2>Восемь разделов и понятная логика каталога</h2>
+    <p class="section-intro">
+      Структура охватывает весь путь закупщика и технолога: от первого знакомства
+      с компанией до изучения конкретной товарной позиции и запроса цены.
+      Каждый раздел выполняет свою задачу и связан с остальными.
+    </p>
+
+    <div class="table-wrap table-soft">
+      <table>
+        <thead>
+          <tr>
+            <th>Раздел</th>
+            <th>Что это</th>
+            <th>Задачи раздела</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Главная страница</td>
+            <td>Общая посадочная страница<sup>3</sup> сайта.</td>
+            <td>Позиционирование, ключевые направления, доверие, формы захвата, переходы в каталог.</td>
+          </tr>
+          <tr>
+            <td>2. Продукция</td>
+            <td>Каталог со структурой «Направление → Товарные позиции».</td>
+            <td>Быстрый поиск нужной группы товаров и переход к конкретным позициям.</td>
+          </tr>
+          <tr>
+            <td>2.1. Направление</td>
+            <td>Общая посадочная страница для группы товаров — например, «Перекись водорода» или «НУК».</td>
+            <td>Лендинг<sup>3</sup> с описанием, формами захвата, ссылками на товарные позиции, экспертными материалами и ответами на вопросы.</td>
+          </tr>
+          <tr>
+            <td>2.2. Товарная позиция</td>
+            <td>Страница конкретного товара.</td>
+            <td>Подробное описание, характеристики, области применения, экспертные материалы, ответы на вопросы, формы захвата.</td>
+          </tr>
+          <tr>
+            <td>3. Производство</td>
+            <td>Раздел о собственном производстве.</td>
+            <td>Фото, описание процесса, формы захвата, экспертные материалы и ответы на вопросы — как подтверждение экспертизы.</td>
+          </tr>
+          <tr>
+            <td>4. Публикации</td>
+            <td>Раздел для реализации SEO и GEO оптимизации, постоянно пополняемый экспертными материалами.</td>
+            <td>Связан с каталогом и описанием производства; статьи встраиваются в другие страницы сайта.</td>
+          </tr>
+          <tr>
+            <td>5. Ответы на вопросы</td>
+            <td>Раздел для реализации GEO оптимизации в формате «вопрос — ответ».</td>
+            <td>Постоянно пополняемая база ответов, удобная для цитирования поисковыми и генеративными системами.</td>
+          </tr>
+          <tr>
+            <td>6. Лицензии и сертификаты</td>
+            <td>Информационный раздел.</td>
+            <td>Подтверждение легитимности и качества — прямые сигналы доверия для закупщика.</td>
+          </tr>
+          <tr>
+            <td>7. О компании</td>
+            <td>Информационный раздел.</td>
+            <td>История, команда, компетенции, контакты.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>Как работает связка.</b> Главная страница ссылается на страницу направления
+      (общая посадочная страница группы товаров). Со страницы направления закупщик
+      переходит к товарным позициям. Экспертные публикации и ответы на вопросы
+      встраиваются в страницы направлений, товаров и производства — так формируется
+      сквозная перелинковка, которая одновременно помогает посетителю и усиливает
+      SEO- и GEO-потенциал сайта.
+    </div>
+  </section>
+
+  <!-- ================= НАПОЛНЕНИЕ ================= -->
+  <section class="section">
+    <p class="section-title">Первоначальное наполнение</p>
+    <h2>Четыре направления на старте</h2>
+    <p class="section-intro">
+      На старте заполняются четыре направления. Исходные материалы предоставлены заказчиком
+      в виде справочников и презентаций — они используются как основа для текстов,
+      характеристик и экспертных блоков.
+    </p>
+
+    <div class="cards four">
+      <div class="card">
+        <span class="num">Направление 01</span>
+        <h3>Перекись водорода</h3>
+        <p>Страница направления и товарные позиции на основе справочника
+        и презентации по асептической перекиси водорода.</p>
+        <div class="doc-list">
+          <a class="doc-link" href="Перекись_водорода.pdf" target="_blank" rel="noopener">
+            <span class="pdf">PDF</span> Справочник «Перекись водорода»
+          </a>
+          <a class="doc-link" href="Презентация_перекись_водорода_асептическая.pdf" target="_blank" rel="noopener">
+            <span class="pdf">PDF</span> Презентация «Перекись водорода асептическая»
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="num">Направление 02</span>
+        <h3>Уксусная кислота</h3>
+        <p>Страница направления и товарные позиции на основе справочника
+        по уксусной кислоте.</p>
+        <div class="doc-list">
+          <a class="doc-link" href="Уксусная_кислота.pdf" target="_blank" rel="noopener">
+            <span class="pdf">PDF</span> Справочник «Уксусная кислота»
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="num">Направление 03</span>
+        <h3>Надуксусная кислота</h3>
+        <p>Страница направления и товарные позиции на основе справочника
+        и презентации «НУК 15».</p>
+        <div class="doc-list">
+          <a class="doc-link" href="НУК.pdf" target="_blank" rel="noopener">
+            <span class="pdf">PDF</span> Справочник «НУК»
+          </a>
+          <a class="doc-link" href="Презентация_НУК_15.pdf" target="_blank" rel="noopener">
+            <span class="pdf">PDF</span> Презентация «НУК 15»
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="num">Направление 04</span>
+        <h3>Промышленная тара</h3>
+        <p>Страница направления и товарные позиции на основе презентационного
+        материала «Стерильный мир».</p>
+        <div class="doc-list">
+          <a class="doc-link" href="Стерильный_мир.pdf" target="_blank" rel="noopener">
+            <span class="pdf">PDF</span> Презентация «Стерильный мир»
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Запас на будущее.</b> Структура каталога рассчитана на рост: новые направления
+      добавляются по той же модели — посадочная страница направления плюс товарные
+      позиции. Переработка дизайна или архитектуры при этом не требуется.
+    </div>
+  </section>
+
+  <!-- ================= ТРЕБОВАНИЯ ================= -->
+  <section class="section">
+    <p class="section-title">Главные требования</p>
+    <h2>Что заложено в проект по каждому требованию</h2>
+    <p class="section-intro">
+      Четыре требования заказчика переведены в конкретные решения на уровне структуры,
+      вёрстки и наполнения.
+    </p>
+
+    <div class="cards two">
+      <div class="card">
+        <span class="num">Требование 01</span>
+        <h3>Максимальная ориентация на «захват покупателя»</h3>
+        <p>Формы захвата на всех ключевых страницах, коммерчески конкретные описания
+        вместо общих фраз, заметные блоки с документами и характеристиками,
+        продуманные переходы к смежным позициям.</p>
+      </div>
+      <div class="card">
+        <span class="num">Требование 02</span>
+        <h3>Максимальная подготовка к SEO</h3>
+        <p>Правильная структура URL, заголовки и подзаголовки, микроразметка<sup>7</sup>,
+        раздел «Публикации» как постоянный источник контента, техническая чистота
+        и скорость загрузки страниц.</p>
+      </div>
+      <div class="card">
+        <span class="num">Требование 03</span>
+        <h3>Максимальная подготовка к GEO</h3>
+        <p>Раздел «Ответы на вопросы», короткие и однозначные формулировки,
+        структурированные блоки, которые удобно цитировать в генеративных
+        ответах<sup>2</sup>, и явная атрибуция экспертизы.</p>
+      </div>
+      <div class="card">
+        <span class="num">Требование 04</span>
+        <h3>Гибкость с точки зрения развития</h3>
+        <p>Модульная структура разделов, единый шаблон страницы направления
+        и товарной позиции, возможность встраивать статьи и ответы на вопросы
+        в любые страницы без переверстки.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РАЗМЕЩЕНИЕ ================= -->
+  <section class="section">
+    <p class="section-title">Размещение</p>
+    <h2>Безопасный запуск без простоя действующего сайта</h2>
+    <p class="section-intro">
+      Сайт будет размещён по тому же адресу https://sterileworld.ru/. На время разработки
+      рабочая версия размещается на отдельном поддомене<sup>4</sup> — это позволяет вести
+      работы, не затрагивая текущий сайт.
+    </p>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-num">→</div>
+        <h3>Схема переноса</h3>
+        <span class="chip">Разработка → перенос</span>
+      </div>
+      <div class="stage-body">
+        <div class="stage-works">
+          <h4>Порядок действий</h4>
+          <ol>
+            <li><b>Разработка на тестовом адресе</b> https://new.sterileworld.ru/ —
+            заказчик видит рабочие версии страниц и согласовывает правки.</li>
+            <li><b>Наполнение и проверка</b> — контент, формы, документы, навигация
+            и корректность отображения на разных устройствах.</li>
+            <li><b>Перенос на основной домен</b> https://sterileworld.ru/ после
+            финального согласования.</li>
+            <li><b>Контроль после запуска</b> — проверка доступности, форм и переходов,
+            исправление выявленных ошибок.</li>
+          </ol>
+        </div>
+        <div class="stage-result">
+          <h4>Результат</h4>
+          <ul>
+            <li>Действующий сайт не останавливает работу на время разработки.</li>
+            <li>Все правки вносятся на тестовой версии до переноса.</li>
+            <li>Запуск происходит на подготовленной и проверенной версии.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПЛАН-ГРАФИК ================= -->
+  <section class="section">
+    <p class="section-title">План-график</p>
+    <h2>Диаграмма Ганта<sup>6</sup> на 4 недели</h2>
+    <p class="section-intro">
+      Общий срок реализации — 4 недели: разработка, внесение правок, запуск
+      и исправление ошибок. Этапы частично пересекаются, чтобы к моменту запуска
+      сайт был полностью наполнен и проверен.
+    </p>
+
+    <div class="timeline">
+      <div class="tl-inner">
+
+        <div class="tl-head">
+          <div></div>
+          <div class="tl-week">Неделя 1</div>
+          <div class="tl-week">Неделя 2</div>
+          <div class="tl-week">Неделя 3</div>
+          <div class="tl-week">Неделя 4</div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-label">1. Аналитика и структура<em>прототипы, логика каталога</em></div>
+          <div class="tl-track"><span class="tl-bar dark" style="grid-column:1 / span 1;">нед. 1</span></div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-label">2. Дизайн-макет<em>айдентика, страницы-шаблоны</em></div>
+          <div class="tl-track"><span class="tl-bar" style="grid-column:1 / span 1;">нед. 1</span></div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-label">3. Разработка сайта<em>вёрстка, сборка разделов</em></div>
+          <div class="tl-track"><span class="tl-bar" style="grid-column:1 / span 2;">нед. 1–2</span></div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-label">4. Наполнение и интеграция контента<em>четыре направления, документы</em></div>
+          <div class="tl-track"><span class="tl-bar alt" style="grid-column:2 / span 2;">нед. 2–3</span></div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-label">5. Внесение правок<em>согласование с заказчиком</em></div>
+          <div class="tl-track"><span class="tl-bar" style="grid-column:2 / span 2;">нед. 2–3</span></div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-label">6. Запуск и исправление ошибок<em>перенос на основной домен</em></div>
+          <div class="tl-track"><span class="tl-bar alt" style="grid-column:4 / span 1;">нед. 4</span></div>
+        </div>
+
+      </div>
+
+      <div class="legend">
+        <span><i style="background:linear-gradient(90deg,#0e7c86,#2aa7b0);"></i>Разработка и правки</span>
+        <span><i style="background:linear-gradient(90deg,#1d2f4a,#33506f);"></i>Аналитика</span>
+        <span><i style="background:linear-gradient(90deg,#e08a2e,#efab55);"></i>Контент / запуск</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Структура срока.</b> Неделя 1 — разработка, недели 2–3 — внесение правок,
+      неделя 4 — запуск и исправление ошибок. Такой график даёт заказчику достаточно
+      времени на согласование, а команде — на устранение замечаний до переноса
+      на основной домен.
+    </div>
+  </section>
+
+  <!-- ================= РЕЗУЛЬТАТ ================= -->
+  <section class="section">
+    <p class="section-title">Результат проекта</p>
+    <h2>Что заказчик получает по завершении</h2>
+    <p class="section-intro">
+      Итог проекта — не просто набор страниц, а работающий сайт с понятной структурой
+      и готовой базой для дальнейшего продвижения.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Сайт с продающей структурой</h3>
+        <p>Все восемь разделов, каталог по модели «Главная → Направление →
+        Товарная позиция», формы захвата на ключевых страницах.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Наполненные направления</h3>
+        <p>Четыре стартовых направления — перекись водорода, уксусная кислота,
+        надуксусная кислота и промышленная тара — с описаниями, характеристиками
+        и материалами из предоставленных документов.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Задел под SEO и GEO</h3>
+        <p>Разделы «Публикации» и «Ответы на вопросы», микроразметка,
+        продуманная перелинковка и техническая чистота для дальнейшего
+        продвижения.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ГЛОССАРИЙ ================= -->
+  <section class="section">
+    <p class="section-title">Приложение</p>
+    <h2>Расшифровка терминов</h2>
+    <p class="section-intro">
+      Технические понятия, встречающиеся в документе, — простым языком
+      и с пояснением, зачем они нужны именно в этом проекте.
+    </p>
+
+    <dl class="glossary">
+
+      <div class="term">
+        <dt><sup>1</sup>SEO (Search Engine Optimization)</dt>
+        <dd>Поисковая оптимизация — комплекс работ, благодаря которым сайт
+        выше показывается в результатах поиска по запросам клиентов.
+        <em><b>Зачем проекту:</b> сайт сразу создаётся с правильной структурой,
+        заголовками и разметкой, чтобы продвижение в дальнейшем давало результат
+        быстрее и дешевле.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>2</sup>GEO (Generative Engine Optimization)</dt>
+        <dd>Оптимизация под генеративные ответы — подготовка сайта к тому,
+        чтобы нейросетевые поисковые системы (например, Яндекс Нейро или
+        AI-обзоры Google) упоминали компанию и цитировали её материалы.
+        <em><b>Зачем проекту:</b> всё больше закупщиков получают первый ответ
+        на вопрос прямо в поиске, не переходя по ссылкам. Раздел «Ответы
+        на вопросы» и структурированные блоки повышают шансы попасть
+        в такой ответ.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>3</sup>Лендинг (посадочная страница)</dt>
+        <dd>Отдельная страница, созданная под конкретную задачу: познакомить
+        с группой товаров и побудить оставить заявку.
+        <em><b>Зачем проекту:</b> страница направления — это лендинг,
+        который ведёт закупщика от общего описания группы товаров
+        к конкретным позициям и форме захвата.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>4</sup>Поддомен</dt>
+        <dd>Адрес вида new.sterileworld.ru — отдельная «ветка» сайта
+        на том же домене. Позволяет разместить рабочую версию отдельно
+        от действующего сайта.
+        <em><b>Зачем проекту:</b> разработка и правки идут на new.sterileworld.ru,
+        а действующий сайт продолжает работать без перебоев.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>5</sup>Прототип</dt>
+        <dd>Схематичный макет страницы без дизайна: показывает, какие блоки
+        и в каком порядке расположены, где находятся формы и ссылки.
+        <em><b>Зачем проекту:</b> прототип позволяет согласовать логику
+        страницы до отрисовки дизайна — это экономит время на правках.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>6</sup>Диаграмма Ганта</dt>
+        <dd>Способ показать план работ в виде полос на шкале времени: каждая
+        полоса — задача, её длина — срок выполнения.
+        <em><b>Зачем проекту:</b> руководитель видит весь график на одном экране
+        и понимает, какие работы идут параллельно, а какие — последовательно.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>7</sup>Микроразметка (Schema.org)</dt>
+        <dd>Специальные пометки в коде страницы, которые объясняют поисковым
+        системам, что именно находится на странице: товар, его характеристики,
+        цена, вопрос и ответ.
+        <em><b>Зачем проекту:</b> повышает шансы на расширенное отображение
+        в поиске и облегчает генеративным системам корректное извлечение
+        информации о продукции.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>8</sup>CMS (система управления сайтом)</dt>
+        <dd>Программная оболочка, через которую сотрудники компании
+        без программиста добавляют новые страницы, статьи и ответы
+        на вопросы.
+        <em><b>Зачем проекту:</b> разделы «Публикации» и «Ответы на вопросы»
+        должны пополняться постоянно — это залог долгосрочного SEO-
+        и GEO-результата.</em></dd>
+      </div>
+
+      <div class="term">
+        <dt><sup>9</sup>Форма захвата</dt>
+        <dd>Форма на странице, через которую посетитель оставляет контакт
+        или отправляет запрос: «Запросить цену», «Получить консультацию»,
+        «Скачать справочник».
+        <em><b>Зачем проекту:</b> это основной инструмент превращения
+        посетителя в обращение — поэтому формы присутствуют на главной,
+        на страницах направлений, товаров и производства.</em></dd>
+      </div>
+
+    </dl>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <strong>Разработка сайта «Стерильный Мир» · sterileworld.ru</strong><br>
+    Предложение по разработке: дизайн и айдентика → структура из восьми разделов →
+    первоначальное наполнение по четырём направлениям → размещение на тестовом поддомене
+    с переносом на основной домен → план-график на 4 недели.
+
+    <div class="disclaimer">
+      Документ носит характер рабочего предложения. Сроки рассчитаны исходя
+      из предоставления заказчиком исходных материалов (справочников и презентаций)
+      и согласования правок в течение недель 2–3. При выявлении дополнительных
+      требований к функциональности сроки и состав работ уточняются отдельно.
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
